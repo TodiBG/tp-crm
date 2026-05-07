@@ -1,6 +1,5 @@
 <?php
 
-// Chaque variable correspond a une carte du tableau de bord.
 $totalCustomers = 0;
 $totalProducts = 0;
 $totalOrders = 0;
@@ -9,18 +8,24 @@ $totalInactiveCustomers = 0;
 $totalMissingProducts = 0;
 $totalCancelledOrders = 0;
 
-// Les requetes sont separees pour garder un code lisible et facile a expliquer.
 $statsCustomers = fetchOneFromDB('SELECT COUNT(*) AS total FROM customers');
 $statsProducts = fetchOneFromDB('SELECT COUNT(*) AS total FROM products');
 $statsOrders = fetchOneFromDB("SELECT COUNT(*) AS total FROM orders WHERE status = 'en_attente'");
-$statsInactiveCustomers = fetchOneFromDB('SELECT COUNT(*) AS total FROM customers WHERE is_active = 0');
+$statsInactiveCustomers = fetchOneFromDB(
+    "SELECT COUNT(*) AS total
+    FROM customers c
+    WHERE c.is_active = 0
+    OR COALESCE(
+        (SELECT MAX(o.order_date) FROM orders o WHERE o.customer_id = c.id),
+        c.created_at
+    ) < DATE_SUB(NOW(), INTERVAL 2 YEAR)"
+);
 $statsMissingProducts = fetchOneFromDB('SELECT COUNT(*) AS total FROM products WHERE stock <= 0');
 $statsCancelledOrders = fetchOneFromDB(
-    "SELECT COUNT(*) AS total FROM orders WHERE status IN ('abandonnee', 'abandonne', 'annulee', 'annule', 'cancelled')"
+    "SELECT COUNT(*) AS total FROM orders WHERE status IN ('abandonnee', 'abandonne', 'Annulée', 'annule', 'cancelled')"
 );
 
 
-// Chaque bloc verifie que la requete a bien abouti avant de lire le resultat.
 if ($statsCustomers !== false) {
     $totalCustomers = (int) $statsCustomers['total'];
 }
@@ -95,4 +100,3 @@ if ($statsCancelledOrders !== false) {
         </div>
     </div>
 </div>
-

@@ -1,5 +1,4 @@
 <?php
-// La page d'accueil assemble les briques communes puis inclut le bloc de statistiques.
 session_start();
 require_once 'config/db_connect.php';
 
@@ -28,18 +27,15 @@ require_once __DIR__ . '/partials/navbar.php';
                 Gestion de clients, produits et commandes dans une interface simplifiee.
             </p>
             <div class="text-center">
-                <a href="#form-client" class="btn btn-md text-white mt-1" style="background-color: #0B3041;">Ajouter un client</a>
+                <a href="customers/create.php" class="btn btn-md text-white mt-1" style="background-color: #0B3041;">Ajouter un client</a>
                 <a href="products/create.php" class="btn btn-md text-white mt-1" style="background-color: #0B3041;">Ajouter un produit</a>
-                <a href="#form-client" class="btn btn-md text-white mt-1" style="background-color: #0B3041;">Ajouter une commande</a>
-                <a href="#form-client" class="btn btn-md text-white mt-1" style="background-color: #0B3041;">Ajouter un utilisateur</a>
+                <a href="orders/create.php" class="btn btn-md text-white mt-1" style="background-color: #0B3041;">Ajouter une commande</a>
+                <a href="users/create.php" class="btn btn-md text-white mt-1" style="background-color: #0B3041;">Ajouter un utilisateur</a>
             </div>
         </div>
     </div>
 
-    <?php
-    // Le fichier de stats encapsule les requetes et l'affichage du dashboard.
-    require_once __DIR__ . '/stats/stats_global.php';
-    ?>
+    <?php require_once __DIR__ . '/stats/stats_global.php'; ?>
 
 
 
